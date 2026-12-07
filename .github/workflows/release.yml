@@ -81,6 +81,30 @@ jobs:
           restore-keys: |
             buildozer-v1-${{ runner.os }}-
 
+      - name: Pin the Android build-tools
+        # Buildozer 1.6.0 installs the newest build-tools that sdkmanager
+        # lists, pre-releases included. It writes "build-tools;38.0.0-rc1"
+        # as "38.0.0rc1", sdkmanager cannot find that, and the build stops
+        # with "Aidl not found". With a stable version already installed,
+        # the failed install is only a warning and Buildozer uses it. On a
+        # cache miss this sets up the SDK the way Buildozer would (same
+        # command-line tools archive), so Buildozer then skips its download.
+        env:
+          BUILD_TOOLS: "37.0.0"
+          SDK_TOOLS_ARCHIVE: commandlinetools-linux-6514223_latest.zip
+        run: |
+          sdk="$HOME/.buildozer/android/platform/android-sdk"
+          if [ ! -x "$sdk/tools/bin/sdkmanager" ]; then
+            mkdir -p "$sdk"
+            curl -fsSL -o "$sdk/$SDK_TOOLS_ARCHIVE" \
+              "https://dl.google.com/android/repository/$SDK_TOOLS_ARCHIVE"
+            unzip -q -o "$sdk/$SDK_TOOLS_ARCHIVE" -d "$sdk"
+          fi
+          if [ ! -x "$sdk/build-tools/$BUILD_TOOLS/aidl" ]; then
+            yes | "$sdk/tools/bin/sdkmanager" --sdk_root="$sdk" "build-tools;$BUILD_TOOLS" > /dev/null
+          fi
+          test -x "$sdk/build-tools/$BUILD_TOOLS/aidl"
+
       - name: Decode the release keystore
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
