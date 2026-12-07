@@ -5,7 +5,7 @@ the phone's own calendar store (Android `CalendarContract`), with Android's
 account sync carrying changes to Google Calendar: no server, no Google sign-in
 and no credentials in the app.
 
-**Status (0.7.0):** the app asks for calendar access, lists the events of
+**Status (1.0.0):** the app asks for calendar access, lists the events of
 every visible calendar on the phone (a year back to a year ahead), and
 creates, edits, moves and deletes events. Repeating events can be created,
 and changed or deleted for one occurrence, for an occurrence and the ones

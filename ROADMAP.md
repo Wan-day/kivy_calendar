@@ -33,8 +33,8 @@ major bump to 1.0.0 marks the moment the Android build is usable.
 | 0.6.0 | Release pipeline and docs | Both |
 | 0.6.1 | Phone polish leftovers | Android |
 | 0.7.0 | Repeating events on Android | Android |
-| 0.9.0 | Release candidate | Android |
-| 1.0.0 | Android build usable with the starting feature set | Android |
+| 0.9.0 | Release candidate (skipped; done as the 0.7.1 test week) | Android |
+| 1.0.0 | Android build usable with the starting feature set (shipped) | Android |
 
 ## 0.0.x: fixes and small improvements
 
@@ -243,6 +243,10 @@ that dialog, and long rules cut off in the Repeat row.
 
 Done when: no known bug blocks everyday use.
 
+**Skipped as a version:** the feature freeze started on 2026-11-28 with 0.7.1
+instead. A week of daily use on real phones found nothing that blocks
+everyday use, so the next release is 1.0.0.
+
 ## 1.0.0: usable on Android
 
 - Signed APK published as a GitHub release, sideloaded (no Google Play).
@@ -251,6 +255,11 @@ Done when: no known bug blocks everyday use.
 - Starting feature set: list, week and month views; create, edit, delete and
   move events; repeating events; all-day events and time zones; calendar
   choice; free-time suggestions; Sync.
+
+**Shipped in 1.0.0** (2026-12-07): the app as in 0.7.1, with the README
+rewritten for users of the Android app. The APK also requests
+`READ_SYNC_STATS` (since 0.4.0), a normal permission granted at install, so
+Sync can wait for Android's account sync.
 
 ## Not planned before 1.0.0
 
