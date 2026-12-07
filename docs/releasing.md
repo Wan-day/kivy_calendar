@@ -155,7 +155,7 @@ publish it.
    image.
 2. Get the refresh token once, if you do not have one. Export
    `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then run the helper from the
-   repository root. The README ("Google Calendar credentials") lists the
+   repository root. `docs/desktop.md` ("Google Calendar credentials") lists the
    details:
    ```sh
    PYTHONPATH=backend/src:shared/src python -m google_calendar.auth

@@ -5,6 +5,15 @@ All notable changes to Kivy Calendar. Versions follow the rules in
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
+First release for everyday use on Android, after a week of daily use of 0.7.1
+on real phones turned up no blocking bugs. The app is the same as 0.7.1.
+
+- The README is rewritten for users of the Android app: features, install,
+  permissions and known limitations. The desktop and backend reference moved
+  to `docs/desktop.md`.
+
 ## [0.7.1] - 2026-11-27
 
 - On Android the app no longer turns slightly grey after the keyboard
